@@ -5,4 +5,4 @@ CSV To JSON Conversion
 
 QDWA - Concept Graph
 
-[![meaningtowords](https://img.shields.io/badge/lasersacqdwacg-v1.0-orange)](https://pulsed-laser-snagcu-qdwa-conceptgraph1.streamlit.app/) ( pulsed laser and SAC microstructure interaction)
+[![meaningtowords](https://img.shields.io/badge/lasersacqdwacg-v1.0-orange)](https://pulsed-laser-snagcu-qdwa-conceptgraph1.streamlit.app/) ( pulsed laser and SAC microstructure interaction, the keyterm list in the microtransformer - latentMoE module is not complete)
