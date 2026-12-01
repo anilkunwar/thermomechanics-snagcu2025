@@ -224,16 +224,16 @@ def format_file_size(size_bytes: int) -> str:
 def main():
     st.set_page_config(
         page_title="Manufacturing Science CSV to JSON Converter",
-        page_icon="🔋",
+        page_icon="⚙️",  # Updated from battery to gear (manufacturing)
         layout="wide",
         menu_items={
             'Get Help': 'https://github.com/anilkunwar/thermomechanics-snagcu2025',
             'Report a bug': 'https://github.com/anilkunwar/thermomechanics-snagcu2025/issues',
-            'About': "### Pulsed Laser and SAC305 CSV to JSON Converter\n\nConvert structured  data  into a unified, strict JSON format for Knowledge Graph construction."
+            'About': "### Pulsed Laser and SAC305 CSV to JSON Converter\n\nConvert structured data into a unified, strict JSON format for Knowledge Graph construction."
         }
     )
 
-    st.title("🔋 Manufacturing Science CSV to JSON Converter")
+    st.title("⚙️ Manufacturing Science CSV to JSON Converter")  # Updated from battery to gear
     st.markdown(
         "**Convert structured research CSVs into unified JSON for Knowledge Graphs**\n\n"
         "**Features:**\n"
