@@ -1,6 +1,6 @@
 """
-Battery Science CSV to JSON Converter
-- Reads CSV files from local 'metadatabase' folder (auto-detects battery-science-knowledge-graph paths)
+Manufacturing Science CSV to JSON Converter
+- Reads CSV files from local 'metadatabase' folder (auto-detects Manufacturing-science-knowledge-graph paths)
 - Accepts user uploads
 - Assigns unique IDs to all records for Knowledge Graph node/edge mapping
 - Supports deduplication by Model, ID, or other primary keys
@@ -108,13 +108,13 @@ def get_csv_files_from_folder(folder_path: str) -> List[Path]:
 
 
 def find_metadatabase_folder() -> str:
-    """Auto-detect the metadatabase folder, prioritizing the battery-science-knowledge-graph structure."""
+    """Auto-detect the metadatabase folder, prioritizing the Manufacturing-science-knowledge-graph structure."""
     script_dir = os.path.dirname(os.path.abspath(__file__))
     
     candidates = [
-        os.path.join(script_dir, "battery-science-knowledge-graph", "metadatabase"),
+        os.path.join(script_dir, "Manufacturing-science-knowledge-graph", "metadatabase"),
         os.path.join(script_dir, "metadatabase"),
-        os.path.join(os.getcwd(), "battery-science-knowledge-graph", "metadatabase"),
+        os.path.join(os.getcwd(), "Manufacturing-science-knowledge-graph", "metadatabase"),
         os.path.join(os.getcwd(), "metadatabase"),
         "metadatabase",
     ]
@@ -223,7 +223,7 @@ def format_file_size(size_bytes: int) -> str:
 
 def main():
     st.set_page_config(
-        page_title="Battery Science CSV to JSON Converter",
+        page_title="Manufacturing Science CSV to JSON Converter",
         page_icon="🔋",
         layout="wide",
         menu_items={
@@ -233,7 +233,7 @@ def main():
         }
     )
 
-    st.title("🔋 Battery Science CSV to JSON Converter")
+    st.title("🔋 Manufacturing Science CSV to JSON Converter")
     st.markdown(
         "**Convert structured research CSVs into unified JSON for Knowledge Graphs**\n\n"
         "**Features:**\n"
@@ -345,10 +345,10 @@ def main():
         st.success(f"✅ **Success!** Processed **{total_records:,} record(s)**")
         st.caption(f"Output size: ~{format_file_size(total_json_size)} (uncompressed JSON)")
 
-        # Preview section tailored for Battery Science KG
+        # Preview section tailored for Manufacturing Science KG
         with st.expander("🔍 Preview: First 5 Records", expanded=False):
             for i, record in enumerate(all_records[:5], 1):
-                # Prioritize battery-specific columns for preview
+                # Prioritize Manufacturing-specific columns for preview
                 display_keys = ['Model', 'Geometry', 'Ratio', 'Performance', 'Metric', 'Stress', 'Area_Fraction']
                 preview_lines = []
                 
@@ -370,7 +370,7 @@ def main():
         st.subheader("💾 Download Combined JSON")
         combined_json = json.dumps(all_records, indent=2, ensure_ascii=False, allow_nan=False)
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        combined_filename = f"battery_kg_data_{timestamp}.json"
+        combined_filename = f"Manufacturing_kg_data_{timestamp}.json"
 
         st.download_button(
             label=f"⬇️ Download JSON ({total_records:,} records)",
@@ -388,7 +388,7 @@ def main():
                 st.download_button(
                     label="⬇️ Download Minified JSON",
                     data=minified_json,
-                    file_name=f"battery_kg_data_min_{timestamp}.json",
+                    file_name=f"Manufacturing_kg_data_min_{timestamp}.json",
                     mime="application/json",
                     use_container_width=True
                 )
@@ -397,14 +397,14 @@ def main():
                 st.download_button(
                     label="⬇️ Download IDs & Models (CSV)",
                     data=id_df.to_csv(index=False),
-                    file_name=f"battery_kg_ids_{timestamp}.csv",
+                    file_name=f"Manufacturing_kg_ids_{timestamp}.csv",
                     mime="text/csv",
                     use_container_width=True
                 )
 
     st.divider()
     st.caption(
-        f"Battery Science CSV to JSON Converter • "
+        f"Manufacturing Science CSV to JSON Converter • "
         f"Working dir: {os.getcwd()} • "
         "All records assigned UUID v4 unique identifiers • Strict JSON compliance enforced"
     )
